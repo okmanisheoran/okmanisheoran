@@ -1,154 +1,385 @@
-<svg viewBox="0 0 800 220" width="100%" height="220" xmlns="http://www.w3.org/2000/svg">
+<svg viewBox="0 0 800 240" width="100%" height="240" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0f2942" />
+      <stop offset="55%" stop-color="#1e4e79" />
+      <stop offset="100%" stop-color="#3b82a6" />
+    </linearGradient>
+
+    
+    <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fef08a" stop-opacity="0.9" />
+      <stop offset="50%" stop-color="#fde047" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#fde047" stop-opacity="0" />
+    </radialGradient>
+
+    
+    <linearGradient id="farHill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2d6a4f" />
+      <stop offset="100%" stop-color="#1b4332" />
+    </linearGradient>
+
+    
+    <linearGradient id="midHill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#40916c" />
+      <stop offset="100%" stop-color="#2d6a4f" />
+    </linearGradient>
+
+    
+    <linearGradient id="grassGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#52b788" />
+      <stop offset="30%" stop-color="#40916c" />
+      <stop offset="100%" stop-color="#1b4332" />
+    </linearGradient>
+
+    
+    <clipPath id="bannerClip">
+      <rect width="800" height="240" rx="14" />
+    </clipPath>
+  </defs>
+
   <style>
-    @keyframes groundScroll {
-      from { transform: translateX(0); }
-      to { transform: translateX(-80px); }
+    @keyframes cloudSlow {
+      from { transform: translateX(0px); }
+      to { transform: translateX(-800px); }
     }
-    @keyframes floatBlock {
+    @keyframes cloudFast {
+      from { transform: translateX(0px); }
+      to { transform: translateX(-800px); }
+    }
+    @keyframes hillFar {
+      from { transform: translateX(0px); }
+      to { transform: translateX(-400px); }
+    }
+    @keyframes hillNear {
+      from { transform: translateX(0px); }
+      to { transform: translateX(-400px); }
+    }
+    @keyframes pathScroll {
+      from { transform: translateX(0px); }
+      to { transform: translateX(-160px); }
+    }
+    @keyframes runnerBob {
       0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-8px); }
+      25% { transform: translateY(-5px); }
+      50% { transform: translateY(0px); }
+      75% { transform: translateY(-5px); }
     }
-    @keyframes runBounce {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-6px); }
+    @keyframes shadowScale {
+      0%, 100% { transform: scaleX(1); opacity: 0.35; }
+      25%, 75% { transform: scaleX(0.8); opacity: 0.2; }
     }
-    @keyframes legLeft {
+    @keyframes legBack {
+      0%, 100% { transform: rotate(24deg); }
+      50% { transform: rotate(-24deg); }
+    }
+    @keyframes legFront {
+      0%, 100% { transform: rotate(-24deg); }
+      50% { transform: rotate(24deg); }
+    }
+    @keyframes armBack {
       0%, 100% { transform: rotate(-22deg); }
       50% { transform: rotate(22deg); }
     }
-    @keyframes legRight {
+    @keyframes armFront {
       0%, 100% { transform: rotate(22deg); }
       50% { transform: rotate(-22deg); }
     }
-    @keyframes armSwing {
-      0%, 100% { transform: rotate(20deg); }
-      50% { transform: rotate(-20deg); }
+    @keyframes bagSwing {
+      0%, 100% { transform: rotate(-4deg); }
+      50% { transform: rotate(5deg); }
     }
-    @keyframes bgBlocks {
-      from { transform: translateX(820px); }
+    @keyframes blockDrift {
+      from { transform: translateX(840px); }
       to { transform: translateX(-180px); }
     }
-    .ground { animation: groundScroll 0.8s linear infinite; }
-    .runner { animation: runBounce 0.4s ease-in-out infinite; }
-    .leg-l { transform-origin: 0px 0px; animation: legLeft 0.4s ease-in-out infinite; }
-    .leg-r { transform-origin: 0px 0px; animation: legRight 0.4s ease-in-out infinite; }
-    .arm { transform-origin: 0px 0px; animation: armSwing 0.4s ease-in-out infinite; }
-    .b1 { animation: bgBlocks 7s linear infinite; }
-    .b2 { animation: bgBlocks 7s linear infinite; animation-delay: -2.3s; }
-    .b3 { animation: bgBlocks 7s linear infinite; animation-delay: -4.6s; }
-    .b4 { animation: bgBlocks 9s linear infinite; animation-delay: -1s; }
-    .float { animation: floatBlock 2.2s ease-in-out infinite; }
-    .tag { font-family: 'Segoe UI', monospace; font-weight: 700; font-size: 13px; }
+    @keyframes floatSoft {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .clouds-slow { animation: cloudSlow 40s linear infinite; }
+    .clouds-fast { animation: cloudFast 26s linear infinite; }
+    .hills-far { animation: hillFar 18s linear infinite; }
+    .hills-near { animation: hillNear 10s linear infinite; }
+    .path-scroll { animation: pathScroll 1.2s linear infinite; }
+
+    .runner-bob { animation: runnerBob 0.72s ease-in-out infinite; }
+    .shadow-pulse { transform-origin: 175px 206px; animation: shadowScale 0.72s ease-in-out infinite; }
+    .leg-b { transform-origin: 0px 0px; animation: legBack 0.72s ease-in-out infinite; }
+    .leg-f { transform-origin: 0px 0px; animation: legFront 0.72s ease-in-out infinite; }
+    .arm-b { transform-origin: 0px 0px; animation: armBack 0.72s ease-in-out infinite; }
+    .arm-f { transform-origin: 0px 0px; animation: armFront 0.72s ease-in-out infinite; }
+    .bag { transform-origin: 10px 0px; animation: bagSwing 0.72s ease-in-out infinite; }
+
+    .tag-1 { animation: blockDrift 10s linear infinite; }
+    .tag-2 { animation: blockDrift 10s linear infinite; animation-delay: -3.3s; }
+    .tag-3 { animation: blockDrift 10s linear infinite; animation-delay: -6.6s; }
+    .float-soft { animation: floatSoft 2.4s ease-in-out infinite; }
+    .badge-txt { font-family: 'Segoe UI', system-ui, sans-serif; font-weight: 700; font-size: 12px; }
   </style>
 
-  
-  <rect width="800" height="220" rx="14" fill="#0d1117" />
-  <rect x="0" y="0" width="800" height="220" rx="14" fill="none" stroke="#30363d" stroke-width="2" />
+  <g clip-path="url(#bannerClip)">
+    
+    <rect width="800" height="240" fill="url(#sky)" />
 
-  
-  <g fill="#21262d">
-    <circle cx="80" cy="40" r="2" /><circle cx="160" cy="40" r="2" /><circle cx="240" cy="40" r="2" />
-    <circle cx="320" cy="40" r="2" /><circle cx="400" cy="40" r="2" /><circle cx="480" cy="40" r="2" />
-    <circle cx="560" cy="40" r="2" /><circle cx="640" cy="40" r="2" /><circle cx="720" cy="40" r="2" />
-    <circle cx="80" cy="90" r="2" /><circle cx="160" cy="90" r="2" /><circle cx="240" cy="90" r="2" />
-    <circle cx="320" cy="90" r="2" /><circle cx="400" cy="90" r="2" /><circle cx="480" cy="90" r="2" />
-    <circle cx="560" cy="90" r="2" /><circle cx="640" cy="90" r="2" /><circle cx="720" cy="90" r="2" />
-  </g>
+    
+    <circle cx="670" cy="68" r="56" fill="url(#sunGlow)" />
+    <circle cx="670" cy="68" r="22" fill="#fef9c3" />
 
-  
-  <text x="32" y="42" fill="#e6edf3" font-family="Segoe UI, sans-serif" font-size="22" font-weight="800">
-    Manish Sheoran
-  </text>
-  <text x="32" y="64" fill="#58a6ff" font-family="monospace" font-size="13" font-weight="600">
-    Software &amp; Product Engineering @ Kalvium × LPU '30 • System Design Enthusiast
-  </text>
-
-  
-  <g class="b1">
-    <g class="float">
-      <rect x="0" y="92" width="68" height="28" rx="6" fill="#1f6feb" stroke="#58a6ff" stroke-width="1.5" />
-      <text x="34" y="111" text-anchor="middle" fill="#fff" class="tag">React</text>
-    </g>
-  </g>
-  <g class="b2">
-    <g class="float">
-      <rect x="0" y="116" width="84" height="28" rx="6" fill="#238636" stroke="#3fb950" stroke-width="1.5" />
-      <text x="42" y="135" text-anchor="middle" fill="#fff" class="tag">SysDesign</text>
-    </g>
-  </g>
-  <g class="b3">
-    <g class="float">
-      <rect x="0" y="88" width="96" height="28" rx="6" fill="#8957e5" stroke="#d2a8ff" stroke-width="1.5" />
-      <text x="48" y="107" text-anchor="middle" fill="#fff" class="tag">🏆 NextGenAI</text>
-    </g>
-  </g>
-  <g class="b4">
-    <g class="float">
-      <rect x="0" y="122" width="58" height="28" rx="6" fill="#d29922" stroke="#e3b341" stroke-width="1.5" />
-      <text x="29" y="141" text-anchor="middle" fill="#0d1117" class="tag">Java/PY</text>
-    </g>
-  </g>
-
-  
-  <rect x="0" y="182" width="800" height="38" fill="#161b22" />
-  <line x1="0" y1="182" x2="800" y2="182" stroke="#30363d" stroke-width="2" />
-  <g class="ground">
-    <rect x="0" y="188" width="44" height="6" rx="2" fill="#30363d" />
-    <rect x="80" y="188" width="44" height="6" rx="2" fill="#30363d" />
-    <rect x="160" y="188" width="44" height="6" rx="2" fill="#30363d" />
-    <rect x="240" y="188" width="44" height="6" rx="2" fill="#30363d" />
-    <rect x="320" y="188" width="44" height="6" rx="2" fill="#30363d" />
-    <rect x="400" y="188" width="44" height="6" rx="2" fill="#30363d" />
-    <rect x="480" y="188" width="44" height="6" rx="2" fill="#30363d" />
-    <rect x="560" y="188" width="44" height="6" rx="2" fill="#30363d" />
-    <rect x="640" y="188" width="44" height="6" rx="2" fill="#30363d" />
-    <rect x="720" y="188" width="44" height="6" rx="2" fill="#30363d" />
-    <rect x="800" y="188" width="44" height="6" rx="2" fill="#30363d" />
-  </g>
-
-  
-  <g transform="translate(150, 96)">
-    <g class="runner">
-      
-      <g transform="translate(18, 52)">
-        <g class="leg-r">
-          <rect x="-7" y="0" width="14" height="24" rx="3" fill="#6f7354" />
-          <rect x="-7" y="22" width="18" height="9" rx="3" fill="#f0f6fc" />
-          <rect x="2" y="25" width="7" height="3" rx="1" fill="#3b82f6" />
-        </g>
+    
+    <g class="clouds-slow" opacity="0.55" fill="#e0f2fe">
+      <g transform="translate(80, 44)">
+        <ellipse cx="0" cy="8" rx="34" ry="12" />
+        <ellipse cx="-16" cy="2" rx="18" ry="11" />
+        <ellipse cx="14" cy="0" rx="22" ry="13" />
       </g>
-
-      
-      <g transform="translate(18, 52)">
-        <g class="leg-l">
-          <rect x="-7" y="0" width="14" height="24" rx="3" fill="#8b8f6b" />
-          <rect x="-7" y="22" width="18" height="9" rx="3" fill="#ffffff" />
-          <rect x="2" y="25" width="7" height="3" rx="1" fill="#3b82f6" />
-        </g>
+      <g transform="translate(460, 58)">
+        <ellipse cx="0" cy="8" rx="40" ry="12" />
+        <ellipse cx="-18" cy="2" rx="20" ry="10" />
+        <ellipse cx="16" cy="0" rx="24" ry="13" />
       </g>
-
       
-      <rect x="4" y="26" width="28" height="30" rx="4" fill="#f8fafc" />
-
-      
-      <line x1="8" y1="26" x2="28" y2="50" stroke="#111827" stroke-width="4" />
-      <rect x="2" y="42" width="14" height="15" rx="2" fill="#111827" stroke="#374151" stroke-width="1" />
-
-      
-      <g transform="translate(16, 30)">
-        <g class="arm">
-          <rect x="-5" y="0" width="10" height="18" rx="3" fill="#f8fafc" />
-          <rect x="-4" y="14" width="8" height="8" rx="2" fill="#d9a077" />
-        </g>
+      <g transform="translate(880, 44)">
+        <ellipse cx="0" cy="8" rx="34" ry="12" />
+        <ellipse cx="-16" cy="2" rx="18" ry="11" />
+        <ellipse cx="14" cy="0" rx="22" ry="13" />
       </g>
-
-      
-      <rect x="6" y="4" width="24" height="22" rx="5" fill="#d9a077" />
-      
-      <rect x="22" y="12" width="4" height="4" rx="1" fill="#111827" />
-      
-      <path d="M4,12 Q4,0 18,0 Q31,0 32,10 Q28,6 22,8 Q16,4 10,9 Z" fill="#161b22" />
-      <rect x="4" y="6" width="8" height="8" rx="2" fill="#161b22" />
+      <g transform="translate(1260, 58)">
+        <ellipse cx="0" cy="8" rx="40" ry="12" />
+        <ellipse cx="-18" cy="2" rx="20" ry="10" />
+        <ellipse cx="16" cy="0" rx="24" ry="13" />
+      </g>
     </g>
+
+    
+    <g class="clouds-fast" opacity="0.88" fill="#f8fafc">
+      <g transform="translate(260, 32)">
+        <ellipse cx="0" cy="10" rx="28" ry="10" />
+        <ellipse cx="-12" cy="4" rx="15" ry="9" />
+        <ellipse cx="12" cy="3" rx="16" ry="10" />
+      </g>
+      <g transform="translate(690, 82)">
+        <ellipse cx="0" cy="8" rx="24" ry="9" />
+        <ellipse cx="-10" cy="3" rx="12" ry="8" />
+        <ellipse cx="10" cy="2" rx="14" ry="9" />
+      </g>
+      
+      <g transform="translate(1060, 32)">
+        <ellipse cx="0" cy="10" rx="28" ry="10" />
+        <ellipse cx="-12" cy="4" rx="15" ry="9" />
+        <ellipse cx="12" cy="3" rx="16" ry="10" />
+      </g>
+      <g transform="translate(1490, 82)">
+        <ellipse cx="0" cy="8" rx="24" ry="9" />
+        <ellipse cx="-10" cy="3" rx="12" ry="8" />
+        <ellipse cx="10" cy="2" rx="14" ry="9" />
+      </g>
+    </g>
+
+    
+    <text x="28" y="38" fill="#f8fafc" font-family="Segoe UI, system-ui, sans-serif" font-size="22" font-weight="800" letter-spacing="0.2">
+      Manish Sheoran
+    </text>
+    <text x="28" y="58" fill="#bae6fd" font-family="monospace" font-size="12.5" font-weight="600">
+      Software &amp; Product Engineering @ Kalvium × LPU '30 • System Design
+    </text>
+
+    
+    <g class="tag-1">
+      <g class="float-soft">
+        <rect x="0" y="92" width="70" height="24" rx="12" fill="#1d4ed8" stroke="#93c5fd" stroke-width="1.5" />
+        <text x="35" y="108" text-anchor="middle" fill="#fff" class="badge-txt">React • TS</text>
+      </g>
+    </g>
+    <g class="tag-2">
+      <g class="float-soft">
+        <rect x="0" y="76" width="96" height="24" rx="12" fill="#7c3aed" stroke="#d8b4fe" stroke-width="1.5" />
+        <text x="48" y="92" text-anchor="middle" fill="#fff" class="badge-txt">🏆 NextGenAI</text>
+      </g>
+    </g>
+    <g class="tag-3">
+      <g class="float-soft">
+        <rect x="0" y="98" width="84" height="24" rx="12" fill="#0f766e" stroke="#5eead4" stroke-width="1.5" />
+        <text x="42" y="114" text-anchor="middle" fill="#fff" class="badge-txt">SysDesign</text>
+      </g>
+    </g>
+
+    
+    <g class="hills-far">
+      <path d="M0,185 Q100,120 200,165 T400,185 T600,165 T800,185 T1000,165 T1200,185 L1200,240 L0,240 Z" fill="url(#farHill)" />
+    </g>
+
+    
+    <g class="hills-near">
+      <path d="M0,192 Q120,145 240,182 T400,192 T640,182 T800,192 T1040,182 T1200,192 L1200,240 L0,240 Z" fill="url(#midHill)" />
+      
+      <g transform="translate(70, 146)">
+        <rect x="-3" y="24" width="6" height="14" fill="#5c4033" />
+        <polygon points="0,0 -14,22 14,22" fill="#1b4332" />
+        <polygon points="0,-10 -11,10 11,10" fill="#2d6a4f" />
+      </g>
+      <g transform="translate(260, 152)">
+        <rect x="-2.5" y="20" width="5" height="12" fill="#5c4033" />
+        <polygon points="0,2 -12,20 12,20" fill="#1b4332" />
+        <polygon points="0,-6 -9,9 9,9" fill="#40916c" />
+      </g>
+      
+      <g transform="translate(470, 146)">
+        <rect x="-3" y="24" width="6" height="14" fill="#5c4033" />
+        <polygon points="0,0 -14,22 14,22" fill="#1b4332" />
+        <polygon points="0,-10 -11,10 11,10" fill="#2d6a4f" />
+      </g>
+      <g transform="translate(660, 152)">
+        <rect x="-2.5" y="20" width="5" height="12" fill="#5c4033" />
+        <polygon points="0,2 -12,20 12,20" fill="#1b4332" />
+        <polygon points="0,-6 -9,9 9,9" fill="#40916c" />
+      </g>
+      
+      <g transform="translate(870, 146)">
+        <rect x="-3" y="24" width="6" height="14" fill="#5c4033" />
+        <polygon points="0,0 -14,22 14,22" fill="#1b4332" />
+        <polygon points="0,-10 -11,10 11,10" fill="#2d6a4f" />
+      </g>
+      <g transform="translate(1060, 152)">
+        <rect x="-2.5" y="20" width="5" height="12" fill="#5c4033" />
+        <polygon points="0,2 -12,20 12,20" fill="#1b4332" />
+        <polygon points="0,-6 -9,9 9,9" fill="#40916c" />
+      </g>
+    </g>
+
+    
+    <rect x="0" y="190" width="800" height="50" fill="url(#grassGrad)" />
+    <rect x="0" y="190" width="800" height="4" fill="#74c69d" />
+
+    
+    <g class="path-scroll">
+      
+      <g transform="translate(0, 198)">
+        <path d="M18,6 L22,0 L24,6 M64,8 L67,1 L70,8 M112,7 L116,1 L119,7" stroke="#b7e4c7" stroke-width="2" fill="none" stroke-linecap="round" />
+        <circle cx="42" cy="14" r="2.2" fill="#fde047" />
+        <circle cx="136" cy="18" r="2.2" fill="#ffffff" />
+        <rect x="28" y="24" width="26" height="4" rx="2" fill="#2d6a4f" opacity="0.6" />
+        <rect x="96" y="28" width="32" height="4" rx="2" fill="#2d6a4f" opacity="0.6" />
+      </g>
+      <g transform="translate(160, 198)">
+        <path d="M18,6 L22,0 L24,6 M64,8 L67,1 L70,8 M112,7 L116,1 L119,7" stroke="#b7e4c7" stroke-width="2" fill="none" stroke-linecap="round" />
+        <circle cx="42" cy="14" r="2.2" fill="#fde047" />
+        <circle cx="136" cy="18" r="2.2" fill="#ffffff" />
+        <rect x="28" y="24" width="26" height="4" rx="2" fill="#2d6a4f" opacity="0.6" />
+        <rect x="96" y="28" width="32" height="4" rx="2" fill="#2d6a4f" opacity="0.6" />
+      </g>
+      <g transform="translate(320, 198)">
+        <path d="M18,6 L22,0 L24,6 M64,8 L67,1 L70,8 M112,7 L116,1 L119,7" stroke="#b7e4c7" stroke-width="2" fill="none" stroke-linecap="round" />
+        <circle cx="42" cy="14" r="2.2" fill="#fde047" />
+        <circle cx="136" cy="18" r="2.2" fill="#ffffff" />
+        <rect x="28" y="24" width="26" height="4" rx="2" fill="#2d6a4f" opacity="0.6" />
+        <rect x="96" y="28" width="32" height="4" rx="2" fill="#2d6a4f" opacity="0.6" />
+      </g>
+      <g transform="translate(480, 198)">
+        <path d="M18,6 L22,0 L24,6 M64,8 L67,1 L70,8 M112,7 L116,1 L119,7" stroke="#b7e4c7" stroke-width="2" fill="none" stroke-linecap="round" />
+        <circle cx="42" cy="14" r="2.2" fill="#fde047" />
+        <circle cx="136" cy="18" r="2.2" fill="#ffffff" />
+        <rect x="28" y="24" width="26" height="4" rx="2" fill="#2d6a4f" opacity="0.6" />
+        <rect x="96" y="28" width="32" height="4" rx="2" fill="#2d6a4f" opacity="0.6" />
+      </g>
+      <g transform="translate(640, 198)">
+        <path d="M18,6 L22,0 L24,6 M64,8 L67,1 L70,8 M112,7 L116,1 L119,7" stroke="#b7e4c7" stroke-width="2" fill="none" stroke-linecap="round" />
+        <circle cx="42" cy="14" r="2.2" fill="#fde047" />
+        <circle cx="136" cy="18" r="2.2" fill="#ffffff" />
+        <rect x="28" y="24" width="26" height="4" rx="2" fill="#2d6a4f" opacity="0.6" />
+        <rect x="96" y="28" width="32" height="4" rx="2" fill="#2d6a4f" opacity="0.6" />
+      </g>
+      <g transform="translate(800, 198)">
+        <path d="M18,6 L22,0 L24,6 M64,8 L67,1 L70,8 M112,7 L116,1 L119,7" stroke="#b7e4c7" stroke-width="2" fill="none" stroke-linecap="round" />
+        <circle cx="42" cy="14" r="2.2" fill="#fde047" />
+        <circle cx="136" cy="18" r="2.2" fill="#ffffff" />
+        <rect x="28" y="24" width="26" height="4" rx="2" fill="#2d6a4f" opacity="0.6" />
+        <rect x="96" y="28" width="32" height="4" rx="2" fill="#2d6a4f" opacity="0.6" />
+      </g>
+    </g>
+
+    
+    <ellipse class="shadow-pulse" cx="175" cy="206" rx="22" ry="5" fill="#081c15" />
+
+    
+    <g transform="translate(154, 110)">
+      <g class="runner-bob">
+        
+        <g transform="translate(22, 34)">
+          <g class="arm-b">
+            <rect x="-4" y="0" width="9" height="14" rx="3" fill="#e2e8f0" />
+            <rect x="-3" y="12" width="7" height="10" rx="2.5" fill="#c68b63" />
+          </g>
+        </g>
+
+        
+        <g transform="translate(21, 56)">
+          <g class="leg-b">
+            <rect x="-7" y="0" width="14" height="27" rx="3.5" fill="#6b7054" />
+            <rect x="-7" y="24" width="20" height="9" rx="3.5" fill="#e2e8f0" />
+            <rect x="0" y="27" width="8" height="3" rx="1" fill="#3b82f6" />
+            <rect x="-7" y="31" width="20" height="2" rx="1" fill="#94a3b8" />
+          </g>
+        </g>
+
+        
+        <g transform="translate(21, 56)">
+          <g class="leg-f">
+            <rect x="-7" y="0" width="15" height="27" rx="3.5" fill="#8b8f6b" />
+            
+            <line x1="0" y1="6" x2="0" y2="22" stroke="#6f7354" stroke-width="1.5" stroke-linecap="round" />
+            <rect x="-7" y="24" width="21" height="9" rx="3.5" fill="#ffffff" />
+            <rect x="1" y="27" width="9" height="3" rx="1" fill="#2563eb" />
+            <rect x="-7" y="31" width="21" height="2" rx="1" fill="#cbd5e1" />
+          </g>
+        </g>
+
+        
+        <rect x="7" y="28" width="28" height="32" rx="5" fill="#ffffff" />
+        
+        <rect x="7" y="28" width="7" height="32" rx="4" fill="#f1f5f9" />
+        <path d="M16,28 Q21,33 26,28" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round" />
+
+        
+        <path d="M12,28 L31,54" stroke="#111827" stroke-width="4.5" stroke-linecap="round" />
+
+        
+        <g transform="translate(-2, 42)">
+          <g class="bag">
+            <rect x="0" y="0" width="16" height="17" rx="2.5" fill="#111827" stroke="#374151" stroke-width="1" />
+            <rect x="0" y="0" width="16" height="6" rx="2" fill="#1f2937" />
+            <rect x="6" y="4" width="4" height="3" rx="0.5" fill="#9ca3af" />
+          </g>
+        </g>
+
+        
+        <g transform="translate(20, 34)">
+          <g class="arm-f">
+            <rect x="-5" y="0" width="10" height="15" rx="3.5" fill="#ffffff" stroke="#e2e8f0" stroke-width="1" />
+            <rect x="-4" y="13" width="8" height="10" rx="2.5" fill="#d9a077" />
+          </g>
+        </g>
+
+        
+        <rect x="17" y="23" width="8" height="6" rx="2" fill="#c68b63" />
+
+        
+        <rect x="9" y="2" width="25" height="23" rx="6" fill="#d9a077" />
+        
+        <rect x="26" y="11" width="3.5" height="4.5" rx="1.5" fill="#111827" />
+        <rect x="27.5" y="11.8" width="1.2" height="1.2" rx="0.6" fill="#ffffff" />
+        <rect x="24" y="17" width="4" height="2" rx="1" fill="#e07a5f" opacity="0.45" />
+
+        
+        <path d="M7,13 Q6,0 20,0 Q33,0 35,9 Q31,6 27,8 Q22,3 15,8 Q11,10 11,16 Z" fill="#111827" />
+        <rect x="6" y="5" width="7" height="10" rx="2.5" fill="#1f2937" />
+        <path d="M12,3 Q18,-2 26,2" fill="none" stroke="#374151" stroke-width="1.5" stroke-linecap="round" />
+      </g>
+    </g>
+
+    
+    <rect x="1" y="1" width="798" height="238" rx="14" fill="none" stroke="#38bdf8" stroke-opacity="0.35" stroke-width="2" />
   </g>
 </svg>
